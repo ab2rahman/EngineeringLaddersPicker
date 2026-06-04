@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Engineering Level Picker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="builder-panel" aria-labelledby="app-title">
+        <div class="title-block">
+          <p class="eyebrow">Engineering Ladders reference</p>
+          <h1 id="app-title">Engineering Level Picker</h1>
+          <p>
+            Pick one level from 1 to 5 for each axis. The role and closest ladder match stay
+            hidden until every axis is selected.
+          </p>
+        </div>
+
+        <form class="controls" id="assessment-form">
+          <div class="axis-controls" id="axis-controls"></div>
+        </form>
+      </section>
+
+      <section class="preview-panel" aria-labelledby="summary-title">
+        <div class="summary-top">
+          <div>
+            <p class="eyebrow">Live summary</p>
+            <h2 id="summary-title">Your engineering profile</h2>
+          </div>
+          <a href="https://www.engineeringladders.com/" target="_blank" rel="noreferrer">Reference</a>
+        </div>
+
+        <div class="actions summary-actions">
+          <button type="button" id="reset-current">Reset choices</button>
+          <button type="button" class="secondary" id="copy-summary" disabled>Copy summary</button>
+          <button type="button" class="secondary" id="export-pdf" disabled>Export PDF</button>
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="radar-chart" width="560" height="560" aria-label="Radar chart for selected levels"></canvas>
+        </div>
+
+        <article class="summary-card">
+          <h3 id="summary-heading"></h3>
+          <p id="summary-copy"></p>
+          <div class="summary-grid" id="summary-grid"></div>
+        </article>
+
+        <section class="reference-list" aria-labelledby="reference-title">
+          <div class="section-heading">
+            <h2 id="reference-title">Closest reference levels</h2>
+          </div>
+          <div id="matches-list"></div>
+        </section>
+
+        <article class="guidance-card">
+          <h3>Framework reference</h3>
+          <div class="reference-details" id="guide-list"></div>
+        </article>
+      </section>
+    </main>
+
+    <section class="print-report" id="print-report" aria-hidden="true"></section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
